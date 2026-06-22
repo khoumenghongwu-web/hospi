@@ -1,0 +1,34 @@
+{% extends 'hospital/base.html' %}
+{% block title %}Appointments | MedCare HMS{% endblock %}
+{% block content %}
+  <div class="top-action-row">
+    <div>
+      <h1 class="page-title">Appointments</h1>
+      <p class="page-sub">All scheduled, completed and cancelled appointments.</p>
+    </div>
+    <a href="{% url 'appointment_add' %}" class="btn">+ Add Appointment</a>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Patient</th><th>Doctor</th><th>Date &amp; Time</th><th>Reason</th><th>Status</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      {% for a in appointments %}
+      <tr>
+        <td>{{ a.patient }}</td>
+        <td>{{ a.doctor }}</td>
+        <td>{{ a.appointment_date|date:"d M Y, H:i" }}</td>
+        <td>{{ a.reason|default:"—" }}</td>
+        <td><span class="badge">{{ a.get_status_display }}</span></td>
+        <td class="actions">
+          <a href="{% url 'appointment_edit' a.pk %}">Edit</a>
+          <a href="{% url 'appointment_delete' a.pk %}" class="delete-link">Delete</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="6" class="empty-state">No appointments yet. Click "Add Appointment" to create one.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

@@ -1,0 +1,79 @@
+{% extends 'hospital/base.html' %}
+{% block title %}Dashboard | MedCare HMS{% endblock %}
+{% block content %}
+  <h1 class="page-title">Dashboard</h1>
+  <p class="page-sub">Overview of patients, doctors, appointments, drugs and prescriptions.</p>
+
+  <div class="stat-grid">
+    <div class="stat-card">
+      <div class="num">{{ patient_count }}</div>
+      <div class="label">Patients</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">{{ doctor_count }}</div>
+      <div class="label">Doctors</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">{{ appointment_count }}</div>
+      <div class="label">Appointments</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">{{ drug_count }}</div>
+      <div class="label">Drugs</div>
+    </div>
+    <div class="stat-card">
+      <div class="num">{{ prescription_count }}</div>
+      <div class="label">Prescriptions</div>
+    </div>
+  </div>
+
+  <div class="panel-grid">
+    <div class="card panel">
+      <h2>Upcoming Appointments</h2>
+      {% if upcoming_appointments %}
+        <ul>
+          {% for a in upcoming_appointments %}
+            <li>
+              <span>{{ a.patient }} &rarr; {{ a.doctor }}</span>
+              <span class="badge">{{ a.appointment_date|date:"d M, H:i" }}</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty-state">No upcoming appointments scheduled.</p>
+      {% endif %}
+    </div>
+
+    <div class="card panel">
+      <h2>Low Stock Drugs</h2>
+      {% if low_stock_drugs %}
+        <ul>
+          {% for d in low_stock_drugs %}
+            <li>
+              <span>{{ d.name }}</span>
+              <span class="badge low">{{ d.stock_quantity }} left</span>
+            </li>
+          {% endfor %}
+        </ul>
+      {% else %}
+        <p class="empty-state">All drugs are well stocked.</p>
+      {% endif %}
+    </div>
+  </div>
+
+  <div class="card panel" style="margin-top:20px;">
+    <h2>Recent Prescriptions</h2>
+    {% if recent_prescriptions %}
+      <ul>
+        {% for p in recent_prescriptions %}
+          <li>
+            <span>{{ p.drug.name }} for {{ p.patient }} (by {{ p.doctor }})</span>
+            <span class="badge">{{ p.date_prescribed|date:"d M Y" }}</span>
+          </li>
+        {% endfor %}
+      </ul>
+    {% else %}
+      <p class="empty-state">No prescriptions recorded yet.</p>
+    {% endif %}
+  </div>
+{% endblock %}

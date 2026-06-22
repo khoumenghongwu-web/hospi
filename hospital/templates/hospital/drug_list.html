@@ -1,0 +1,38 @@
+{% extends 'hospital/base.html' %}
+{% block title %}Drugs | MedCare HMS{% endblock %}
+{% block content %}
+  <div class="top-action-row">
+    <div>
+      <h1 class="page-title">Drugs</h1>
+      <p class="page-sub">Pharmacy inventory.</p>
+    </div>
+    <a href="{% url 'drug_add' %}" class="btn">+ Add Drug</a>
+  </div>
+
+  <table>
+    <thead>
+      <tr><th>Name</th><th>Manufacturer</th><th>Form</th><th>Strength</th><th>Stock</th><th>Price</th><th>Actions</th></tr>
+    </thead>
+    <tbody>
+      {% for d in drugs %}
+      <tr>
+        <td>{{ d.name }}</td>
+        <td>{{ d.manufacturer|default:"—" }}</td>
+        <td>{{ d.dosage_form|default:"—" }}</td>
+        <td>{{ d.strength|default:"—" }}</td>
+        <td>
+          {{ d.stock_quantity }}
+          {% if d.stock_quantity < 20 %}<span class="badge low">Low</span>{% endif %}
+        </td>
+        <td>${{ d.price }}</td>
+        <td class="actions">
+          <a href="{% url 'drug_edit' d.pk %}">Edit</a>
+          <a href="{% url 'drug_delete' d.pk %}" class="delete-link">Delete</a>
+        </td>
+      </tr>
+      {% empty %}
+      <tr><td colspan="7" class="empty-state">No drugs yet. Click "Add Drug" to create one.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+{% endblock %}

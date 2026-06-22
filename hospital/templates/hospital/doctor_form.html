@@ -1,0 +1,21 @@
+{% extends 'hospital/base.html' %}
+{% block title %}{% if doctor %}Edit{% else %}Add{% endif %} Doctor | MedCare HMS{% endblock %}
+{% block content %}
+  <h1 class="page-title">{% if doctor %}Edit Doctor{% else %}Add Doctor{% endif %}</h1>
+  <p class="page-sub">{% if doctor %}Update {{ doctor.full_name }}'s details.{% else %}Enter the new doctor's details.{% endif %}</p>
+
+  <div class="card">
+    <form class="styled-form" method="post">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}<ul class="errorlist">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+      {% endfor %}
+      <button type="submit" class="btn">Save Doctor</button>
+      <a href="{% url 'doctor_list' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+{% endblock %}

@@ -1,0 +1,246 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>{% block title %}Hospital Dashboard{% endblock %}</title>
+<style>
+  :root {
+    --navy: #1b2a4a;
+    --navy-light: #28406e;
+    --teal: #1d7a76;
+    --bg: #f5f7fa;
+    --card: #ffffff;
+    --border: #e1e6ed;
+    --text: #1f2937;
+    --muted: #6b7280;
+    --danger: #c0392b;
+    --warn-bg: #fff4e5;
+    --warn-border: #f0c36d;
+  }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: var(--bg);
+    color: var(--text);
+  }
+  .topbar {
+    background: var(--navy);
+    color: #fff;
+    padding: 0 24px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    height: 60px;
+  }
+  .topbar .brand {
+    font-size: 1.15rem;
+    font-weight: 600;
+    letter-spacing: 0.3px;
+  }
+  .topbar .brand span { color: #7fd9d4; }
+  .topbar nav a {
+    color: #cfd8ea;
+    text-decoration: none;
+    margin-left: 18px;
+    font-size: 0.92rem;
+    padding: 6px 4px;
+    border-bottom: 2px solid transparent;
+  }
+  .topbar nav a:hover, .topbar nav a.active {
+    color: #fff;
+    border-bottom: 2px solid var(--teal);
+  }
+  .topbar .userbox {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .topbar .userbox span { color: #aebbd6; font-size: 0.85rem; }
+  .logout-btn {
+    background: var(--teal);
+    color: #fff;
+    border: none;
+    padding: 7px 14px;
+    border-radius: 4px;
+    font-size: 0.85rem;
+    cursor: pointer;
+  }
+  .logout-btn:hover { background: #186561; }
+  .container { max-width: 1180px; margin: 0 auto; padding: 28px 24px 60px; }
+  h1.page-title {
+    font-size: 1.5rem;
+    margin-bottom: 4px;
+    color: var(--navy);
+  }
+  .page-sub { color: var(--muted); margin-bottom: 22px; font-size: 0.92rem; }
+  .messages { list-style: none; padding: 0; margin: 0 0 18px; }
+  .messages li {
+    background: #e8f5e9;
+    border: 1px solid #a5d6a7;
+    color: #2e7d32;
+    padding: 10px 14px;
+    border-radius: 6px;
+    margin-bottom: 8px;
+    font-size: 0.9rem;
+  }
+  .card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 20px;
+  }
+  table {
+    width: 100%;
+    border-collapse: collapse;
+    background: var(--card);
+    border-radius: 8px;
+    overflow: hidden;
+  }
+  thead { background: var(--navy); }
+  thead th {
+    color: #fff;
+    text-align: left;
+    padding: 11px 14px;
+    font-size: 0.82rem;
+    text-transform: uppercase;
+    letter-spacing: 0.4px;
+  }
+  tbody td {
+    padding: 11px 14px;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.92rem;
+  }
+  tbody tr:hover { background: #f0f4f9; }
+  .actions a, .actions button {
+    font-size: 0.82rem;
+    text-decoration: none;
+    margin-right: 10px;
+    color: var(--teal);
+  }
+  .actions .delete-link { color: var(--danger); }
+  .btn {
+    display: inline-block;
+    background: var(--teal);
+    color: #fff;
+    padding: 9px 16px;
+    border-radius: 6px;
+    text-decoration: none;
+    font-size: 0.88rem;
+    border: none;
+    cursor: pointer;
+  }
+  .btn:hover { background: #186561; }
+  .btn-secondary {
+    background: transparent;
+    color: var(--navy);
+    border: 1px solid var(--border);
+  }
+  .btn-secondary:hover { background: #eef1f6; }
+  .btn-danger { background: var(--danger); }
+  .btn-danger:hover { background: #962d20; }
+  .top-action-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+  }
+  form.styled-form .field { margin-bottom: 16px; }
+  form.styled-form label {
+    display: block;
+    font-size: 0.85rem;
+    font-weight: 600;
+    margin-bottom: 5px;
+    color: var(--navy);
+  }
+  form.styled-form input,
+  form.styled-form select,
+  form.styled-form textarea {
+    width: 100%;
+    padding: 9px 10px;
+    border: 1px solid var(--border);
+    border-radius: 5px;
+    font-size: 0.92rem;
+    background: #fff;
+  }
+  form.styled-form .helptext { font-size: 0.78rem; color: var(--muted); }
+  form.styled-form .errorlist { color: var(--danger); font-size: 0.82rem; padding-left: 16px; margin: 4px 0; }
+  .stat-grid {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 16px;
+    margin-bottom: 28px;
+  }
+  .stat-card {
+    background: var(--card);
+    border: 1px solid var(--border);
+    border-radius: 8px;
+    padding: 18px;
+    border-top: 3px solid var(--teal);
+  }
+  .stat-card .num { font-size: 1.8rem; font-weight: 700; color: var(--navy); }
+  .stat-card .label { font-size: 0.82rem; color: var(--muted); margin-top: 2px; }
+  .panel-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 20px;
+  }
+  .panel h2 { font-size: 1rem; color: var(--navy); margin-top: 0; }
+  .panel ul { list-style: none; padding: 0; margin: 0; }
+  .panel li {
+    padding: 9px 0;
+    border-bottom: 1px solid var(--border);
+    font-size: 0.88rem;
+    display: flex;
+    justify-content: space-between;
+  }
+  .panel li:last-child { border-bottom: none; }
+  .badge {
+    font-size: 0.72rem;
+    padding: 2px 8px;
+    border-radius: 10px;
+    background: #e3f2fd;
+    color: #1565c0;
+  }
+  .badge.low { background: var(--warn-bg); color: #b8860b; border: 1px solid var(--warn-border); }
+  .empty-state { color: var(--muted); font-size: 0.88rem; padding: 8px 0; }
+  @media (max-width: 900px) {
+    .stat-grid { grid-template-columns: repeat(2, 1fr); }
+    .panel-grid { grid-template-columns: 1fr; }
+  }
+</style>
+</head>
+<body>
+  {% if user.is_authenticated %}
+  <div class="topbar">
+    <div class="brand">Med<span>Care</span> HMS</div>
+    <nav>
+      <a href="{% url 'dashboard' %}">Dashboard</a>
+      <a href="{% url 'patient_list' %}">Patients</a>
+      <a href="{% url 'doctor_list' %}">Doctors</a>
+      <a href="{% url 'appointment_list' %}">Appointments</a>
+      <a href="{% url 'drug_list' %}">Drugs</a>
+      <a href="{% url 'prescription_list' %}">Prescriptions</a>
+    </nav>
+    <div class="userbox">
+      <span>Signed in as <strong style="color:#fff;">{{ user.username }}</strong></span>
+      <form action="{% url 'logout' %}" method="post" style="margin:0;">
+        {% csrf_token %}
+        <button class="logout-btn" type="submit">Logout</button>
+      </form>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="container">
+    {% if messages %}
+      <ul class="messages">
+        {% for message in messages %}<li>{{ message }}</li>{% endfor %}
+      </ul>
+    {% endif %}
+    {% block content %}{% endblock %}
+  </div>
+</body>
+</html>

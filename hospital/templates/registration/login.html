@@ -1,0 +1,74 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Login | MedCare HMS</title>
+<style>
+  body {
+    margin: 0;
+    font-family: 'Segoe UI', Roboto, Arial, sans-serif;
+    background: linear-gradient(135deg, #1b2a4a, #1d7a76);
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+  }
+  .login-card {
+    background: #fff;
+    width: 360px;
+    padding: 36px 32px;
+    border-radius: 10px;
+    box-shadow: 0 10px 30px rgba(0,0,0,0.25);
+  }
+  .login-card h1 {
+    font-size: 1.3rem;
+    color: #1b2a4a;
+    margin: 0 0 4px;
+  }
+  .login-card p.sub { color: #6b7280; font-size: 0.85rem; margin-bottom: 22px; }
+  .field { margin-bottom: 16px; }
+  label { display: block; font-size: 0.85rem; font-weight: 600; color: #1b2a4a; margin-bottom: 5px; }
+  input {
+    width: 100%;
+    padding: 10px;
+    border: 1px solid #e1e6ed;
+    border-radius: 5px;
+    font-size: 0.92rem;
+  }
+  button {
+    width: 100%;
+    background: #1d7a76;
+    color: #fff;
+    border: none;
+    padding: 11px;
+    border-radius: 6px;
+    font-size: 0.95rem;
+    cursor: pointer;
+    margin-top: 6px;
+  }
+  button:hover { background: #186561; }
+  .errorlist { color: #c0392b; font-size: 0.82rem; padding-left: 0; list-style: none; margin-bottom: 10px; }
+</style>
+</head>
+<body>
+  <div class="login-card">
+    <h1>MedCare HMS</h1>
+    <p class="sub">Sign in to access the hospital dashboard</p>
+    <form method="post">
+      {% csrf_token %}
+      {% if form.non_field_errors %}
+        <ul class="errorlist">{% for e in form.non_field_errors %}<li>{{ e }}</li>{% endfor %}</ul>
+      {% endif %}
+      <div class="field">
+        <label for="id_username">Username</label >
+        {{ form.username }}
+      </div>
+      <div class="field">
+        <label for="id_password">Password</label>
+        {{ form.password }}
+      </div>
+      <button type="submit">Login</button>
+    </form>
+  </div>
+</body>
+</html>

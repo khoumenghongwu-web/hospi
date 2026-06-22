@@ -1,0 +1,13 @@
+{% extends 'hospital/base.html' %}
+{% block title %}Delete {{ type }} | MedCare HMS{% endblock %}
+{% block content %}
+  <h3 class="page-title" >Delete {{ type }}</h3>
+  <div class="card">
+    <p>Are you sure you want to delete <strong>{{ object }}</strong>? This action cannot be undone.</p>
+    <form method="post">
+      {% csrf_token %}
+      <button type="submit" class="btn btn-danger">Yes, delete</button>
+      <a href="javascript:history.back()" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+{% endblock %}

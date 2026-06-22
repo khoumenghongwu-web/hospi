@@ -1,0 +1,21 @@
+{% extends 'hospital/base.html' %}
+{% block title %}{% if appointment %}Edit{% else %}Add{% endif %} Appointment | MedCare HMS{% endblock %}
+{% block content %}
+  <h1 class="page-title">{% if appointment %}Edit Appointment{% else %}Add Appointment{% endif %}</h1>
+  <p class="page-sub">Schedule a patient with a doctor.</p>
+
+  <div class="card">
+    <form class="styled-form" method="post">
+      {% csrf_token %}
+      {% for field in form %}
+        <div class="field">
+          <label for="{{ field.id_for_label }}">{{ field.label }}</label>
+          {{ field }}
+          {% if field.errors %}<ul class="errorlist">{% for e in field.errors %}<li>{{ e }}</li>{% endfor %}</ul>{% endif %}
+        </div>
+      {% endfor %}
+      <button type="submit" class="btn">Save Appointment</button>
+      <a href="{% url 'appointment_list' %}" class="btn btn-secondary">Cancel</a>
+    </form>
+  </div>
+{% endblock %}
